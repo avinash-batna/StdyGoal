@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyGoal - Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; }
+        .nav { background: #212529; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .container { max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .goal-input { display: flex; gap: 10px; margin-bottom: 30px; }
+        input[type="text"] { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 6px; }
+        button { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-add { background: #28a745; color: white; }
+        .btn-delete { background: #dc3545; color: white; padding: 5px 10px; font-size: 12px; }
+        .goal-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; }
+        .goal-item:last-child { border-bottom: none; }
+        a.logout { color: #ffc107; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <strong>StudyGoal</strong>
+        <span>Welcome, <%= user.fullname %></span>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+
+    <div class="container">
+        <h1>My Study Goals</h1>
+        
+        <form action="/add-goal" method="POST" class="goal-input">
+            <input type="text" name="goal" placeholder="Enter a new study goal (e.g., Finish Java Lab 3)" required>
+            <button type="submit" class="btn-add">Add Goal</button>
+        </form>
+
+        <div class="goal-list">
+            <% if (goals && goals.length > 0) { %>
+                <% goals.forEach(goal => { %>
+                    <div class="goal-item">
+                        <span><%= goal.text %></span>
+                        <form action="/delete-goal" method="POST" style="margin:0;">
+                            <input type="hidden" name="goalId" value="<%= goal.id %>">
+                            <button type="submit" class="btn-delete">Done</button>
+                        </form>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p style="text-align: center; color: #888;">No goals set yet. Start by adding one above!</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
